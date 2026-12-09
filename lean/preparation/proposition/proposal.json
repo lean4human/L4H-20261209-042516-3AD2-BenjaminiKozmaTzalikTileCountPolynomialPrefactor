@@ -1,0 +1,95 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$[n]^d=\\{1,\\ldots,n\\}^d$",
+      "id": "integer-box",
+      "lean_fragment": "abbrev BKTLattice (d : ℕ) := Fin d → ℤ\n\n/-- The integer box whose coordinates run from 1 through n. -/\ndef bktBox (n d : ℕ) : Finset (BKTLattice d) :=\n  Fintype.piFinset (fun _ : Fin d => Finset.Icc (1 : ℤ) (n : ℤ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $S\\subseteq\\mathbb{Z}^d$ tiles $\\mathbb{Z}^d$ by translations if there exists $T\\subseteq\\mathbb{Z}^d$ such that $\\mathbb{Z}^d$ is the disjoint union of $S+z$ over $z\\in T$.",
+      "id": "translation-tiling",
+      "lean_fragment": "def bktTiles {d : ℕ} (S : Finset (BKTLattice d)) : Prop :=\n  ∃ T : Set (BKTLattice d), ∀ x : BKTLattice d,\n    ∃! z, z ∈ T ∧ x - z ∈ S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each eligible subset of $[n]^d$ is counted once.",
+      "id": "tile-count",
+      "lean_fragment": "noncomputable def bktTileCount (n d : ℕ) : ℕ := by\n  classical\n  exact ((bktBox n d).powerset.filter fun S => bktTiles S).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a real $K_d>0$ and an integer $N_d\\ge 1$ such that for every integer $n\\ge N_d$,\n\n$$t_{n,d}\\le K_d\\,n^{d-1}\\,(3^{1/3})^{n^d}\\,?$$",
+      "id": "fixed-exponent",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 1 ≤ d →\n    ∃ K : ℝ, 0 < K ∧ ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        (bktTileCount n d : ℝ) ≤\n          K * (n : ℝ) ^ (d - 1 : ℕ) * (3 : ℝ) ^ (((n : ℝ) ^ d) / 3)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-38c70e7fb68df36efd1ffe5541adc7a76bbb7343",
+  "reading": {
+    "en": {
+      "contribution": "The target expresses the affirmative proposition for each positive dimension, using the finite box, arbitrary translation sets and the original count of distinct tiling subsets.",
+      "credit": "Itai Benjamini, Gady Kozma and Elad Tzalik ask this in Conjecture 6 of arXiv:2303.07956v1, p. 4, posted 14 March 2023, and retain it in v2 and the journal version, DOI 10.37236/14513, p. 6. The original Theorem 1 establishes the exponential rate. Anubhab Ghosal, Jeck Lim and Elad Tzalik give a written negative answer at d≥3 in Theorem 1.7 and §5 of arXiv:2611.05321v1, posted 3 November 2026. In dimension 3 their lower bound exceeds any constant multiple of the proposed upper bound along multiples of 3. https://arxiv.org/pdf/2611.05321v1#page=3",
+      "motivation": "The original exponential-rate theorem leaves a subexponential factor. The final sentence of Conjecture 6 asks whether a degree d−1 polynomial factor suffices.",
+      "statement": "For each integer dimension $d\\ge 1$, let $t_{n,d}$ count the subsets of $[n]^d=\\{1,\\ldots,n\\}^d$ that tile $\\mathbb{Z}^d$ by translations. Do there exist a real $K_d>0$ and an integer $N_d\\ge 1$ such that for every integer $n\\ge N_d$,\n\n$$t_{n,d}\\le K_d\\,n^{d-1}\\,(3^{1/3})^{n^d}\\,?$$",
+      "title": "Benjamini–Kozma–Tzalik Conjecture 6 on the d−1 polynomial prefactor for counting tiles"
+    },
+    "zh": {
+      "contribution": "Lean 目标对每个正维数表达肯定命题，沿用原文整数盒、任意平移集和按不同铺块子集计数的定义。",
+      "credit": "Itai Benjamini、Gady Kozma 和 Elad Tzalik 在 2023 年 3 月 14 日发布的 arXiv:2303.07956v1 第 4 页猜想 6 提出此问，v2 和期刊版（DOI 10.37236/14513，第 6 页）均保留。原文定理 1 给出指数增长率。Anubhab Ghosal、Jeck Lim 和 Elad Tzalik 在 2026 年 11 月 3 日发布的 arXiv:2611.05321v1 定理 1.7 和第 5 节给出 d≥3 的书面否证。三维中，沿 3 的倍数增长的边长上，其下界超过所问上界的任意固定倍数。https://arxiv.org/pdf/2611.05321v1#page=3",
+      "motivation": "原文定理 1 的指数增长率上界允许次指数因子。猜想 6 的第二句询问能否把这个因子限制为 d−1 次的多项式。",
+      "statement": "对每个正整数维数 $d\\ge 1$，记 $t_{n,d}$ 为 $[n]^d=\\{1,\\ldots,n\\}^d$ 中能通过平移铺满 $\\mathbb{Z}^d$ 的子集数。是否存在实数 $K_d>0$ 和整数 $N_d\\ge 1$，使得对每个整数 $n\\ge N_d$ 都有\n\n$$t_{n,d}\\le K_d\\,n^{d-1}\\,(3^{1/3})^{n^d}\\,?$$",
+      "title": "Benjamini–Kozma–Tzalik 猜想 6：计数平铺的 d−1 次多项式前因子"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-042516-3AD2-BenjaminiKozmaTzalikTileCountPolynomialPrefactor",
+  "review_scope": {
+    "boundary_cases": "At d=1 the polynomial exponent is zero. The n≥N≥1 and d≥1 hypotheses exclude zero and make natural subtraction d−1 agree with integer subtraction.",
+    "correspondence": {
+      "conclusion": "The count is bounded by K times n^(d−1) times 3^(n^d/3). The exponent of the polynomial factor is fixed by d.",
+      "correspondence": "For a translation z, membership x ∈ S+z is equivalent to x−z ∈ S. Existence and uniqueness of z expresses coverage and disjointness. The powerset counts each eligible subset once. With real division and positive base, 3^(n^d/3) equals (3^(1/3))^(n^d). Increasing an eventual threshold to at least 1 preserves the estimate.",
+      "definitions": "The lattice is the type of d integer coordinates. The box is the finite product of integer intervals [1,n]. Tiling is a disjoint covering by translates indexed by an arbitrary set of lattice points. The count is the cardinal of the filtered powerset.",
+      "hypotheses": "Fix any integer d ≥ 1. Choose a positive real K and a positive natural N for that d. The estimate must hold for every n ≥ N.",
+      "reviewer": "site-review-E4367BfrB61SHQRgBhrEj1cx_anJZ7hrDU2isDGRrxw",
+      "scope": "This records the second sentence of Conjecture 6. Its first sentence allows a free exponent for each dimension. Conjecture 5 asks about local statistics and Question 9 concerns a sparse subset of the integer line.",
+      "source_statement": "Itai Benjamini, Gady Kozma and Elad Tzalik, The number of tiles of ℤᵈ, arXiv:2303.07956v2, §3, p. 5, Conjecture 6 second sentence. The definitions and fixed dimension range appear in §1, p. 1."
+    },
+    "dependencies": "Section 1 of the source fixes the tiling and counting objects. Mathlib supplies finite coordinate products, integer intervals, powersets and real powers. The written disproof is Ghosal–Lim–Tzalik, Theorem 1.7 and §5, arXiv:2611.05321v1.",
+    "domains": "Positive integer d and n, finite subsets of the integer box, and arbitrary translation sets in the whole lattice. The counting inequality is in the reals.",
+    "nonvacuity": "Every point of a positive-sized box gives a singleton tile. At d=3, multiples of three form an unbounded subsequence on which Ghosal–Lim–Tzalik give a stronger lower bound.",
+    "preparer": "site-publication-38c70e7fb68df36efd1ffe5541adc7a76bbb7343",
+    "reviewer": "site-review-E4367BfrB61SHQRgBhrEj1cx_anJZ7hrDU2isDGRrxw",
+    "source_sha256": "50b55bcff7932a00c7533f05ce2b9ef501f3c60adfa6fc19cae7d3cf1873065b",
+    "target_digest": "3d9d00ec0bd61c97d0c609bf012832579a187ff31adbfa2f6e67df93ef47a0a8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Gady Kozma",
+      "Elad Tzalik"
+    ],
+    "locator": "arXiv:2303.07956v2, §3, PDF p. 5, Conjecture 6, second sentence, with definitions in §1, PDF p. 1.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Kozma and Tzalik's Theorem 1 gives the exponential rate for each fixed d ≥ 1. Its construction gives at least 3^{n^d/3} tiles when 3 divides n, and its upper bound allows 3^{o(n^d)} as a prefactor. Conjecture 6 first asks for some dimension-dependent polynomial exponent, and its second sentence specifies d−1. The fixed TrureTuring dev snapshot 150fa8326d7ceb83d193426db10090878718f520 contains results on Question 9 for sets of powers of two.",
+    "revision": "38c70e7fb68df36efd1ffe5541adc7a76bbb7343",
+    "sha256": "50b55bcff7932a00c7533f05ce2b9ef501f3c60adfa6fc19cae7d3cf1873065b"
+  },
+  "source_digest": "50b55bcff7932a00c7533f05ce2b9ef501f3c60adfa6fc19cae7d3cf1873065b",
+  "sources": {
+    "README.md": {
+      "sha256": "50b55bcff7932a00c7533f05ce2b9ef501f3c60adfa6fc19cae7d3cf1873065b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Pow.Real\nimport Mathlib.Data.Finset.Powerset\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Int.Interval\n\nabbrev BKTLattice (d : ℕ) := Fin d → ℤ\n\n/-- The integer box whose coordinates run from 1 through n. -/\ndef bktBox (n d : ℕ) : Finset (BKTLattice d) :=\n  Fintype.piFinset (fun _ : Fin d => Finset.Icc (1 : ℤ) (n : ℤ))\n\n/-- Each lattice point belongs to a unique translate of S indexed by T. -/\ndef bktTiles {d : ℕ} (S : Finset (BKTLattice d)) : Prop :=\n  ∃ T : Set (BKTLattice d), ∀ x : BKTLattice d,\n    ∃! z, z ∈ T ∧ x - z ∈ S\n\n/-- The number of subsets of the box that tile the whole lattice. -/\nnoncomputable def bktTileCount (n d : ℕ) : ℕ := by\n  classical\n  exact ((bktBox n d).powerset.filter fun S => bktTiles S).card\n\n/-- Benjamini, Kozma and Tzalik, Conjecture 6, with exponent d - 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 1 ≤ d →\n    ∃ K : ℝ, 0 < K ∧ ∃ N : ℕ, 1 ≤ N ∧\n      ∀ n : ℕ, N ≤ n →\n        (bktTileCount n d : ℝ) ≤\n          K * (n : ℝ) ^ (d - 1 : ℕ) * (3 : ℝ) ^ (((n : ℝ) ^ d) / 3)\n",
+    "state": "preparing",
+    "target_digest": "3d9d00ec0bd61c97d0c609bf012832579a187ff31adbfa2f6e67df93ef47a0a8"
+  },
+  "target_id": "proposition"
+}

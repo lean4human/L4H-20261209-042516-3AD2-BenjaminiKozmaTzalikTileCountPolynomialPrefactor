@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At d=1 the box is the ordinary integer interval.",
+      "clause": "integer-box",
+      "conclusion": "Exactly the lattice points whose coordinates belong to {1,…,n} are in the box.",
+      "definitions": "Fin d indexes the coordinates of ℤᵈ. piFinset takes the product of the closed integer intervals Icc 1 n.",
+      "dependencies": "Section 1, p. 1 and Mathlib finite coordinate products.",
+      "hypotheses": "The target uses positive n and d.",
+      "nonvacuity": "For n,d≥1 the all-ones vector belongs to the box.",
+      "quantifiers": "The box uses n and d as natural numbers, with positivity imposed at the target.",
+      "scope_and_credit": "The three source authors define this box in §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty S cannot cover the origin.",
+      "clause": "translation-tiling",
+      "conclusion": "The translates cover the whole lattice and are pairwise disjoint.",
+      "definitions": "For each fixed x and z, the sole possible point of S is x−z.",
+      "dependencies": "Section 1, p. 1 and pointwise subtraction of lattice vectors.",
+      "hypotheses": "S is a finite subset of the lattice and T may be infinite.",
+      "nonvacuity": "A singleton tiles using all lattice translations.",
+      "quantifiers": "There is a translation set T, and every lattice point has a unique translation witness z in T.",
+      "scope_and_credit": "The definition is the original paper’s translational tiling condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is eliminated by bktTiles and each singleton is retained.",
+      "clause": "tile-count",
+      "conclusion": "bktTileCount n d equals t_{n,d}.",
+      "definitions": "Filter retains precisely the subsets satisfying bktTiles, and card counts those subsets.",
+      "dependencies": "Section 1, p. 1 and Mathlib finite powersets.",
+      "hypotheses": "Tileability requires the existence of a translation set.",
+      "nonvacuity": "The original §2.1 counts a family of size 3^(n^d/3) when 3 divides n.",
+      "quantifiers": "Every subset of a fixed box contributes one candidate to the powerset.",
+      "scope_and_credit": "The original quantity counts tiles by their sets of occupied points.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At d=1 the factor n^0 equals 1. The same target includes d=3, where the requested factor is n².",
+      "clause": "fixed-exponent",
+      "conclusion": "For the chosen d and all sufficiently large n, the proposed upper bound has polynomial degree d−1.",
+      "definitions": "The natural exponent d−1 is exact for d≥1. Real rpow expresses the positive exponential term with exponent n^d divided by 3 in ℝ.",
+      "dependencies": "Conjecture 6, p. 5, and the definition v_n=n^d in §1, p. 1.",
+      "hypotheses": "K>0 and N≥1 put the nonnegative counting estimate in eventual big-O form. Any original eventual threshold may be increased to at least 1.",
+      "nonvacuity": "Theorem 1.7 of Ghosal–Lim–Tzalik gives a lower bound of (1−o(1))n³ 3^(n³/3) on the unbounded subsequence 3|n at d=3.",
+      "quantifiers": "The quantifier over positive d precedes the witnesses K and N, which precede all n≥N.",
+      "scope_and_credit": "The second sentence appears in the 14 March 2023 v1 manuscript and is retained in v2 and the journal. The written disproof belongs to Ghosal, Lim and Tzalik, 3 November 2026.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bedee6839bceae5d78baf2182dd16ed36f93c54752d15155f3e181cbbced2b2d",
+  "repository": "lean4human/L4H-20261209-042516-3AD2-BenjaminiKozmaTzalikTileCountPolynomialPrefactor",
+  "reviewer_operation": "site-review-E4367BfrB61SHQRgBhrEj1cx_anJZ7hrDU2isDGRrxw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The lattice, integer box, set of translation vectors, disjoint covering of the whole lattice, count of distinct tiling subsets, positive fixed dimension, eventual cutoff, positive multiplier, and degree d−1 all correspond to Conjecture 6 second sentence and its §1 definitions. The positive base identifies the two exponential expressions. The written result received later determines the negative answer and preserves the original mathematical proposition and its authorship.",
+  "source_digest": "50b55bcff7932a00c7533f05ce2b9ef501f3c60adfa6fc19cae7d3cf1873065b",
+  "target_id": "proposition"
+}
