@@ -24,6 +24,30 @@
           "value": "这个问题要求把计数的指数级上界收紧到 d−1 次的多项式因子。一维时，这相当于要求常数因子上界。"
         }
       },
+      "review": {
+        "boundary_cases": "At d=1 the polynomial exponent is zero. The n≥N≥1 and d≥1 hypotheses exclude zero and make natural subtraction d−1 agree with integer subtraction.",
+        "correspondence": {
+          "conclusion": "The count is bounded by K times n^(d−1) times 3^(n^d/3). The exponent of the polynomial factor is fixed by d.",
+          "correspondence": "For a translation z, membership x ∈ S+z is equivalent to x−z ∈ S. Existence and uniqueness of z expresses coverage and disjointness. The powerset counts each eligible subset once. With real division and positive base, 3^(n^d/3) equals (3^(1/3))^(n^d). Increasing an eventual threshold to at least 1 preserves the estimate.",
+          "definitions": "The lattice is the type of d integer coordinates. The box is the finite product of integer intervals [1,n]. Tiling is a disjoint covering by translates indexed by an arbitrary set of lattice points. The count is the cardinal of the filtered powerset.",
+          "hypotheses": "Fix any integer d ≥ 1. Choose a positive real K and a positive natural N for that d. The estimate must hold for every n ≥ N.",
+          "reviewer": "site-review-E4367BfrB61SHQRgBhrEj1cx_anJZ7hrDU2isDGRrxw",
+          "scope": "This records the second sentence of Conjecture 6. Its first sentence allows a free exponent for each dimension. Conjecture 5 asks about local statistics and Question 9 concerns a sparse subset of the integer line.",
+          "source_statement": "Itai Benjamini, Gady Kozma and Elad Tzalik, The number of tiles of ℤᵈ, arXiv:2303.07956v2, §3, p. 5, Conjecture 6 second sentence. The definitions and fixed dimension range appear in §1, p. 1."
+        },
+        "dependencies": "Section 1 of the source fixes the tiling and counting objects. Mathlib supplies finite coordinate products, integer intervals, powersets and real powers. The written disproof is Ghosal–Lim–Tzalik, Theorem 1.7 and §5, arXiv:2611.05321v1.",
+        "domains": "Positive integer d and n, finite subsets of the integer box, and arbitrary translation sets in the whole lattice. The counting inequality is in the reals.",
+        "evidence": {
+          "audit_sha256": "2483baaa5ba63f1e52b40a6e6ad8e4e23944c4a38c07c1da6dd9b28d93ee439f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "bedee6839bceae5d78baf2182dd16ed36f93c54752d15155f3e181cbbced2b2d"
+        },
+        "nonvacuity": "Every point of a positive-sized box gives a singleton tile. At d=3, multiples of three form an unbounded subsequence on which Ghosal–Lim–Tzalik give a stronger lower bound.",
+        "preparer": "site-publication-38c70e7fb68df36efd1ffe5541adc7a76bbb7343",
+        "reviewer": "site-review-E4367BfrB61SHQRgBhrEj1cx_anJZ7hrDU2isDGRrxw",
+        "source_sha256": "50b55bcff7932a00c7533f05ce2b9ef501f3c60adfa6fc19cae7d3cf1873065b",
+        "target_digest": "3d9d00ec0bd61c97d0c609bf012832579a187ff31adbfa2f6e67df93ef47a0a8"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "38c70e7fb68df36efd1ffe5541adc7a76bbb7343",
         "sha256": "50b55bcff7932a00c7533f05ce2b9ef501f3c60adfa6fc19cae7d3cf1873065b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3d9d00ec0bd61c97d0c609bf012832579a187ff31adbfa2f6e67df93ef47a0a8"
     }
   }
